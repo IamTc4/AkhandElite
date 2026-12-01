@@ -20,7 +20,7 @@ export default function Navbar({ onOpenModal }) {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 sm:px-8 lg:px-12">
         <a href="#home" className="flex items-center">
           <img
-            src="/assets/logos/h_logo.png"
+            src="./assets/logos/h_logo.png"
             alt="Techton Akhand"
             width={160}
             height={44}

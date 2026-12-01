@@ -170,9 +170,9 @@ export async function submitLead(payload) {
     }
   }
 
-  // --- 4. First-party PHP mailer (/api/send_lead.php on Apache/cPanel) ---
+  // --- 4. First-party PHP mailer (./api/send_lead.php on Apache/cPanel) ---
   try {
-    const phpRes = await fetch('/api/send_lead.php', {
+    const phpRes = await fetch('./api/send_lead.php', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       keepalive: true,

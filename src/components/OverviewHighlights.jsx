@@ -26,7 +26,7 @@ export default function OverviewHighlights({ onOpenModal }) {
           <div className="lg:col-span-5">
             <div className="overflow-hidden rounded-2xl border border-[#E7E1D6] bg-white p-2">
               <img
-                src="/assets/overview/overview-lifestyle.webp"
+                src="./assets/overview/overview-lifestyle.webp"
                 alt="Akhand Lifestyle at Vasai East"
                 width={700}
                 height={800}

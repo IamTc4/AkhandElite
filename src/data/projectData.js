@@ -11,7 +11,7 @@ export const PROJECT = {
   whatsappNumber: '918180029929',
   whatsappDisplay: '+91 81800 29929',
   leadEmail: 'bombaysites@gmail.com',
-  brochureUrl: '/assets/brochure/akhand_brochure.pdf',
+  brochureUrl: './assets/brochure/akhand_brochure.pdf',
   gtmId: 'GTM-K8W8TCDQ',
   mapEmbedUrl:
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1997.7467416803609!2d72.84720027620486!3d19.39398228084062!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7a8d39460b165%3A0x87f537d051ba6d18!2sAKHAND!5e0!3m2!1sen!2sin!4v1760888592012!5m2!1sen!2sin',
@@ -21,23 +21,23 @@ export const PROJECT = {
 
 export const HERO_SLIDES = [
   {
-    desktop: '/assets/hero/hero-desktop-1.webp',
-    mobile: '/assets/hero/hero-mobile-1.webp',
+    desktop: './assets/hero/hero-desktop-1.webp',
+    mobile: './assets/hero/hero-mobile-1.webp',
     alt: 'Techton Akhand G+33 Sky-Rise Towers in Vasai East',
   },
   {
-    desktop: '/assets/hero/hero-desktop-2.webp',
-    mobile: '/assets/hero/hero-mobile-2.webp',
+    desktop: './assets/hero/hero-desktop-2.webp',
+    mobile: './assets/hero/hero-mobile-2.webp',
     alt: 'Techton Akhand Podium & Lifestyle Spaces',
   },
   {
-    desktop: '/assets/hero/hero-desktop-3.webp',
-    mobile: '/assets/hero/hero-mobile-3.webp',
+    desktop: './assets/hero/hero-desktop-3.webp',
+    mobile: './assets/hero/hero-mobile-3.webp',
     alt: 'Techton Akhand Modern Residences Vasai East',
   },
   {
-    desktop: '/assets/hero/hero-desktop-4.webp',
-    mobile: '/assets/hero/hero-mobile-4.webp',
+    desktop: './assets/hero/hero-desktop-4.webp',
+    mobile: './assets/hero/hero-mobile-4.webp',
     alt: 'Techton Akhand High-Street Retail & Clubhouse',
   },
 ];
@@ -126,16 +126,16 @@ export const CONFIGURATIONS = [
 ];
 
 export const AMENITIES = [
-  { title: 'Wellness Lawn', image: '/assets/amenities/amenity-wellness-lawn.webp' },
-  { title: 'Senior Citizen Area', image: '/assets/amenities/amenity-senior-citizen.webp' },
-  { title: "Kid's Play Area", image: '/assets/amenities/amenity-kids-play-area.webp' },
-  { title: 'Elevated Jogging Track', image: '/assets/amenities/amenity-elevated-jogging-track.webp' },
-  { title: 'Yoga & Meditation Deck', image: '/assets/amenities/amenity-yoga-meditation.webp' },
-  { title: 'Paved Pathways', image: '/assets/amenities/amenity-paved-pathways.webp' },
-  { title: 'Podium Lobbies', image: '/assets/amenities/amenity-podium-lobbies.webp' },
-  { title: 'Mini Theatre', image: '/assets/amenities/amenity-mini-theatre.webp' },
-  { title: 'Banquet Hall', image: '/assets/amenities/amenity-banquet-hall.webp' },
-  { title: 'Cricket Turf', image: '/assets/amenities/amenity-cricket-turf.webp' },
+  { title: 'Wellness Lawn', image: './assets/amenities/amenity-wellness-lawn.webp' },
+  { title: 'Senior Citizen Area', image: './assets/amenities/amenity-senior-citizen.webp' },
+  { title: "Kid's Play Area", image: './assets/amenities/amenity-kids-play-area.webp' },
+  { title: 'Elevated Jogging Track', image: './assets/amenities/amenity-elevated-jogging-track.webp' },
+  { title: 'Yoga & Meditation Deck', image: './assets/amenities/amenity-yoga-meditation.webp' },
+  { title: 'Paved Pathways', image: './assets/amenities/amenity-paved-pathways.webp' },
+  { title: 'Podium Lobbies', image: './assets/amenities/amenity-podium-lobbies.webp' },
+  { title: 'Mini Theatre', image: './assets/amenities/amenity-mini-theatre.webp' },
+  { title: 'Banquet Hall', image: './assets/amenities/amenity-banquet-hall.webp' },
+  { title: 'Cricket Turf', image: './assets/amenities/amenity-cricket-turf.webp' },
 ];
 
 export const TESTIMONIALS = [
@@ -263,8 +263,8 @@ export const FAQS = [
 export const BANK_PARTNERS = ['SBI Home Loans', 'HDFC Bank', 'ICICI Bank', 'Axis Bank', 'LIC HFL'];
 
 export const RERA_CODES = [
-  { title: 'Akhand Phase 2', number: 'P99000079420', qr: '/assets/rera/rera-phase-2.png' },
-  { title: 'Akhand IRA', number: 'P99000053393', qr: '/assets/rera/rera-ira.png' },
-  { title: 'Akhand ISA', number: 'P99000054814', qr: '/assets/rera/rera-isa.png' },
-  { title: 'Akhand ORA', number: 'P99000054800', qr: '/assets/rera/rera-ora.png' },
+  { title: 'Akhand Phase 2', number: 'P99000079420', qr: './assets/rera/rera-phase-2.png' },
+  { title: 'Akhand IRA', number: 'P99000053393', qr: './assets/rera/rera-ira.png' },
+  { title: 'Akhand ISA', number: 'P99000054814', qr: './assets/rera/rera-isa.png' },
+  { title: 'Akhand ORA', number: 'P99000054800', qr: './assets/rera/rera-ora.png' },
 ];

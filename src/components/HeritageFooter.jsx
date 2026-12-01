@@ -27,7 +27,7 @@ export default function HeritageFooter() {
       {/* HERITAGE BANNER (Since 1974) */}
       <section className="relative overflow-hidden bg-[#1C1B19] py-20 sm:py-28 text-white">
         <img
-          src="/assets/heritage/heritage-bg.jpg"
+          src="./assets/heritage/heritage-bg.jpg"
           alt="Techton Lifespaces Legacy Since 1974"
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover opacity-30"
@@ -56,7 +56,7 @@ export default function HeritageFooter() {
       <footer className="border-t border-[#E7E1D6] bg-[#FAF8F4] pt-16 pb-24 md:pb-12 text-[#1C1B19]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
           <img
-            src="/assets/logos/v_logo.png"
+            src="./assets/logos/v_logo.png"
             alt="Techton Akhand"
             width={260}
             height={180}
@@ -142,13 +142,13 @@ export default function HeritageFooter() {
             aria-label="Property Guides"
             className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-[#5A554E]"
           >
-            <a href="/1-bhk-flats-in-vasai-east.html" className="hover:text-[#8C6A32] underline underline-offset-4">
+            <a href="./1-bhk-flats-in-vasai-east.html" className="hover:text-[#8C6A32] underline underline-offset-4">
               1 BHK Flats in Vasai East
             </a>
-            <a href="/2-bhk-flats-in-vasai-east.html" className="hover:text-[#8C6A32] underline underline-offset-4">
+            <a href="./2-bhk-flats-in-vasai-east.html" className="hover:text-[#8C6A32] underline underline-offset-4">
               2 BHK Flats in Vasai East
             </a>
-            <a href="/vasai-east-property-guide.html" className="hover:text-[#8C6A32] underline underline-offset-4">
+            <a href="./vasai-east-property-guide.html" className="hover:text-[#8C6A32] underline underline-offset-4">
               Vasai East Investment Guide
             </a>
             <a href={PROJECT.brochureUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[#8C6A32] underline underline-offset-4">
