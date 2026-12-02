@@ -3,7 +3,7 @@ import { Phone, MessageCircle, MapPin, X } from 'lucide-react';
 import { PROJECT, RERA_CODES } from '../data/projectData';
 import { buildWhatsAppUrl, pushGtmEvent } from '../utils/leadHandler';
 
-export default function HeritageFooter() {
+export default function HeritageFooter({ unlockedLead, onOpenModal }) {
   const [legalModal, setLegalModal] = useState(null); // 'privacy' | 'terms' | null
   const [cookieDismissed, setCookieDismissed] = useState(() => {
     try {
@@ -71,7 +71,20 @@ export default function HeritageFooter() {
           <div className="mx-auto mt-3 max-w-xl space-y-2 text-sm text-[#4A4640]">
             <p className="flex items-start justify-center gap-2">
               <MapPin className="h-4 w-4 shrink-0 text-[#B08D57] mt-1" />
-              <span>Sales Gallery: {PROJECT.salesGalleryAddress}</span>
+              {unlockedLead ? (
+                <span>Sales Gallery: {PROJECT.salesGalleryAddress}</span>
+              ) : (
+                <span>
+                  Vasai East, Maharashtra ·{' '}
+                  <button
+                    type="button"
+                    onClick={() => onOpenModal && onOpenModal('site_visit', 'Unlock Sales Gallery Address')}
+                    className="font-semibold text-[#8C6A32] underline underline-offset-2 hover:text-[#1C1B19] cursor-pointer"
+                  >
+                    Unlock Exact Sales Gallery Address
+                  </button>
+                </span>
+              )}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-1">
               {PROJECT.phones.map((p) => (

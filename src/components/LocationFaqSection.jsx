@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { MapPin, ChevronDown, CalendarCheck, Phone, MessageCircle, Train, Landmark, TrendingUp } from 'lucide-react';
+import { MapPin, Lock, ChevronDown, CalendarCheck, Phone, MessageCircle, Train, Landmark, TrendingUp } from 'lucide-react';
 import { FAQS, LOCATION_CATEGORIES, PROJECT } from '../data/projectData';
 import { buildWhatsAppUrl, pushGtmEvent } from '../utils/leadHandler';
 
-export default function LocationFaqSection({ onOpenModal }) {
+export default function LocationFaqSection({ onOpenModal, unlockedLead }) {
   const [activeTab, setActiveTab] = useState(LOCATION_CATEGORIES[0].id);
   const [mapLoaded, setMapLoaded] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
@@ -16,46 +16,71 @@ export default function LocationFaqSection({ onOpenModal }) {
       {/* LOCATION & CONNECTIVITY */}
       <section id="location" className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-16 lg:px-12 lg:py-24">
         <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-start lg:gap-14">
-          {/* Lazy-Loaded Google Map Facade */}
+          {/* Google Map — Locked until lead form is submitted */}
           <div className="lg:col-span-6">
             <div className="overflow-hidden rounded-2xl border border-[#E7E1D6] bg-white p-2">
-              {mapLoaded ? (
-                <iframe
-                  src={PROJECT.mapEmbedUrl}
-                  title="Techton Akhand Location Map"
-                  width="100%"
-                  height="480"
-                  loading="lazy"
-                  allowFullScreen
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="h-[440px] sm:h-[500px] w-full rounded-xl border-0"
-                />
-              ) : (
-                <div className="flex h-[440px] sm:h-[500px] flex-col items-center justify-center rounded-xl bg-[#EFECE5] p-6 text-center">
-                  <MapPin className="h-10 w-10 text-[#B08D57]" />
-                  <h3 className="mt-3 font-serif text-2xl font-semibold text-[#1C1B19]">
-                    Techton Akhand · Vasai East
-                  </h3>
-                  <p className="mt-1 max-w-sm text-xs text-[#5A554E] leading-relaxed">
-                    {PROJECT.salesGalleryAddress}
-                  </p>
-                  <div className="mt-5 flex flex-wrap justify-center gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => setMapLoaded(true)}
-                      className="rounded-lg bg-[#1C1B19] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#B08D57] cursor-pointer"
-                    >
-                      Load Interactive Map
-                    </button>
-                    <a
-                      href={PROJECT.mapDirectionsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-lg border border-[#DCD4C6] bg-white px-4 py-2.5 text-xs font-semibold text-[#1C1B19] hover:border-[#B08D57]"
-                    >
-                      Open Google Maps
-                    </a>
+              {unlockedLead ? (
+                mapLoaded ? (
+                  <iframe
+                    src={PROJECT.mapEmbedUrl}
+                    title="Techton Akhand Location Map"
+                    width="100%"
+                    height="480"
+                    loading="lazy"
+                    allowFullScreen
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="h-[400px] sm:h-[480px] w-full rounded-xl border-0"
+                  />
+                ) : (
+                  <div className="flex h-[400px] sm:h-[480px] flex-col items-center justify-center rounded-xl bg-[#EFECE5] p-6 text-center">
+                    <MapPin className="h-10 w-10 text-[#B08D57]" />
+                    <h3 className="mt-3 font-serif text-2xl font-semibold text-[#1C1B19]">
+                      Techton Akhand · Vasai East
+                    </h3>
+                    <p className="mt-1 max-w-sm text-xs text-[#5A554E] leading-relaxed">
+                      {PROJECT.salesGalleryAddress}
+                    </p>
+                    <div className="mt-5 flex flex-wrap justify-center gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => setMapLoaded(true)}
+                        className="rounded-lg bg-[#1C1B19] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#B08D57] cursor-pointer"
+                      >
+                        Load Interactive Map
+                      </button>
+                      <a
+                        href={PROJECT.mapDirectionsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-lg border border-[#DCD4C6] bg-white px-4 py-2.5 text-xs font-semibold text-[#1C1B19] hover:border-[#B08D57]"
+                      >
+                        Open Google Maps
+                      </a>
+                    </div>
                   </div>
+                )
+              ) : (
+                <div className="flex h-[360px] sm:h-[460px] flex-col items-center justify-center rounded-xl bg-gradient-to-br from-[#1C1B19] via-[#262420] to-[#1C1B19] p-6 text-center text-white">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#B08D57]/40 bg-[#B08D57]/15 text-[#E5C896]">
+                    <Lock className="h-6 w-6" />
+                  </div>
+                  <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E5C896]">
+                    Vasai East · Yashwant Smart City Pocket
+                  </p>
+                  <h3 className="mt-2 font-serif text-2xl font-bold text-white">
+                    Sales Gallery Address &amp; Map Pin Locked
+                  </h3>
+                  <p className="mt-2 max-w-sm text-xs sm:text-sm text-white/75 leading-relaxed">
+                    Submit a quick enquiry to immediately unlock the exact Sales Gallery address, live interactive map, and Google Maps directions.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => onOpenModal('site_visit', 'Unlock Sales Gallery Address & Map')}
+                    className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#B08D57] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#987542] cursor-pointer"
+                  >
+                    <MapPin className="h-4 w-4" />
+                    Unlock Exact Location &amp; Map
+                  </button>
                 </div>
               )}
             </div>

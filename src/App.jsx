@@ -145,10 +145,10 @@ export default function App() {
           onLeadUnlocked={handleLeadUnlocked}
           onResetLead={handleResetLead}
         />
-        <LocationFaqSection onOpenModal={openModal} />
+        <LocationFaqSection onOpenModal={openModal} unlockedLead={unlockedLead} />
       </main>
 
-      <HeritageFooter />
+      <HeritageFooter unlockedLead={unlockedLead} onOpenModal={openModal} />
       <StickyBars onOpenModal={openModal} />
       <EnquiryModal
         modalState={modalState}

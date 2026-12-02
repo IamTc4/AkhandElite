@@ -147,7 +147,7 @@ export default function ConfigurationsSection({ onOpenModal }) {
           </div>
           <a
             href={`https://wa.me/?text=${encodeURIComponent(
-              'Check out Techton Akhand (Codename The Elite) in Vasai East — G+33 Towers (IRA, ISA & ORA), 1 BHK (440–501 sq.ft.) & 2 BHK (710–750 sq.ft.), 1.5 Acre Podium & Plaza: https://akhandplus.in/'
+              'Check out Techton Akhand (Codename The Elite) in Vasai East — G+33 Towers (IRA, ISA & ORA), 1 BHK (440–501 sq.ft.) & 2 BHK (710–750 sq.ft.), 1.5 Acre Podium & Plaza: https://akhandelite.in/'
             )}`}
             target="_blank"
             rel="noopener noreferrer"

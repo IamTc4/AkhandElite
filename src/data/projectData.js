@@ -383,7 +383,7 @@ export const FAQS = [
   },
   {
     q: 'What is the exact location of Techton Akhand?',
-    a: 'Techton Akhand is located at R.NO. 275 & 277, Madhuban Township, Yashwant Smart City, Vasai East, VVCMC, Dist. Palghar, Maharashtra 401208 — 0.5 km from Proposed Thakur ICSE School and 4 km from Vasai Road Railway Station.',
+    a: 'Techton Akhand is situated in Vasai East, VVCMC, Dist. Palghar, Maharashtra 401208 — 0.5 km from Proposed Thakur ICSE School and 4 km from Vasai Road Railway Station. Submit any enquiry form on this page to unlock the exact Sales Gallery address and Google Map directions.',
   },
   {
     q: 'How is the connectivity from Vasai East to Mumbai?',
