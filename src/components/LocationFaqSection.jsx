@@ -14,8 +14,8 @@ export default function LocationFaqSection({ onOpenModal }) {
   return (
     <>
       {/* LOCATION & CONNECTIVITY */}
-      <section id="location" className="mx-auto max-w-7xl px-6 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
+      <section id="location" className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-16 lg:px-12 lg:py-24">
+        <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-start lg:gap-14">
           {/* Lazy-Loaded Google Map Facade */}
           <div className="lg:col-span-6">
             <div className="overflow-hidden rounded-2xl border border-[#E7E1D6] bg-white p-2">
@@ -115,8 +115,8 @@ export default function LocationFaqSection({ onOpenModal }) {
       </section>
 
       {/* VASAI EAST + FAQ */}
-      <section id="faq" className="border-t border-[#E7E1D6] bg-white py-20 sm:py-28 lg:py-32">
-        <div className="mx-auto max-w-4xl px-6 sm:px-8 lg:px-12">
+      <section id="faq" className="border-t border-[#E7E1D6] bg-white py-10 sm:py-16 lg:py-24">
+        <div className="mx-auto max-w-4xl px-5 sm:px-8 lg:px-12">
           <div className="text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8C6A32]">
               Growth Corridor
@@ -156,7 +156,7 @@ export default function LocationFaqSection({ onOpenModal }) {
             </div>
           </div>
 
-          <h3 className="mt-12 mb-5 font-serif text-2xl font-semibold text-[#1C1B19]">
+          <h3 className="mt-8 sm:mt-12 mb-4 sm:mb-5 font-serif text-xl sm:text-2xl font-bold text-[#1C1B19]">
             Frequently Asked Questions
           </h3>
 

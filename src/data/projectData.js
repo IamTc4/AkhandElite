@@ -1,13 +1,14 @@
 export const PROJECT = {
   name: 'Techton Akhand',
+  codename: 'Codename The Elite',
   developer: 'Techton Lifespaces',
   legacyNote: 'Earlier United Engineers · Since 1974',
+  township: 'Madhuban Township, Yashwant Smart City, Vasai East',
+  towers: '3 Sky-Rise Towers — IRA, ISA & ORA (G+33 Storeys)',
   locationShort: 'Vasai East, Maharashtra',
   salesGalleryAddress:
-    'R.NO. 275 & 277, Yashwant Smart City, Vasai (EAST), VVCMC, DIST, Maharashtra 401208',
-  phones: [
-    { display: '+91 81800 29929', href: 'tel:+918180029929' },
-  ],
+    'R.NO. 275 & 277, Yashwant Smart City, Madhuban, Vasai (EAST), VVCMC, Dist. Palghar, Maharashtra 401208',
+  phones: [{ display: '+91 81800 29929', href: 'tel:+918180029929' }],
   whatsappNumber: '918180029929',
   whatsappDisplay: '+91 81800 29929',
   leadEmail: 'bombaysites@gmail.com',
@@ -45,60 +46,60 @@ export const HERO_SLIDES = [
 export const HIGHLIGHTS = [
   {
     icon: 'Trees',
-    metric: '1 Acre',
-    tag: 'Landscape',
-    title: 'Open Podium Space',
-    detail: 'Vehicle-free landscaped podium built for families',
+    metric: '1.5 Acres',
+    tag: 'Open Space',
+    title: '1 Acre Podium + 0.5 Acre Plaza',
+    detail: 'Vehicle-free elevated landscaped podium & ground plaza',
     featured: true,
   },
   {
     icon: 'Ruler',
-    metric: '10 ft',
+    metric: '10 ft / 9.5 ft',
     tag: 'Proportions',
-    title: 'Floor-to-Floor Height',
-    detail: 'Airy, sunlit rooms with expansive volume',
+    title: 'Slab-to-Slab / Clear Height',
+    detail: 'Airy, sunlit rooms with expansive vertical volume',
+  },
+  {
+    icon: 'Building2',
+    metric: '26 ft High',
+    tag: 'Grand Arrival',
+    title: 'Grand Entrance Lobby',
+    detail: 'Double-height stilt lobby with refined architectural finishes',
   },
   {
     icon: 'Sparkles',
     metric: 'Sacred',
     tag: 'Sanctum',
-    title: 'Ganesha Temple in Premises',
-    detail: 'Dedicated peaceful courtyard within the community',
+    title: 'Pristine Ganesha Temple',
+    detail: 'Dedicated peaceful temple courtyard within the premises',
   },
   {
     icon: 'Store',
     metric: '18,000 sq.ft.',
-    tag: 'Convenience',
-    title: 'High-Street Retail',
-    detail: 'Everyday essentials & lifestyle stores downstairs',
+    tag: 'Retail',
+    title: 'High-Street Retail Plaza',
+    detail: 'Everyday groceries, cafés & essentials right downstairs',
   },
   {
     icon: 'Award',
-    metric: '30+',
+    metric: '33+ Spaces',
     tag: 'Lifestyle',
-    title: 'Luxury Amenities',
-    detail: 'Curated recreation across all generations',
+    title: 'Podium & Clubhouse Amenities',
+    detail: 'Infinity pool with jacuzzi, gym, library, open café & mini theatre',
   },
   {
     icon: 'Sun',
     metric: '4 ft Wide',
     tag: 'Private Deck',
     title: 'Signature Balconies',
-    detail: 'Private outdoor breathing room with scenic views',
-  },
-  {
-    icon: 'Building2',
-    metric: '2x Grand',
-    tag: 'Social Hub',
-    title: 'Luxurious Clubhouses',
-    detail: 'Fitness, banquet & indoor leisure lounges',
+    detail: 'Vastu-compliant layouts with private outdoor breathing room',
   },
   {
     icon: 'Layers',
     metric: 'G+33',
-    tag: 'Skyline',
-    title: 'Sky-Rise Towers',
-    detail: 'Commanding views across Vasai East skyline',
+    tag: 'IRA · ISA · ORA',
+    title: '3 Iconic Sky-Rise Towers',
+    detail: 'Multi-level puzzle & stack parking with lifetime skyline views',
     featured: true,
   },
 ];
@@ -111,7 +112,14 @@ export const CONFIGURATIONS = [
     area: '440 – 501 sq.ft.',
     price: '₹39.99 Lacs*',
     numericPrice: 3999000,
-    highlights: ['4 ft Wide Balcony', '10 ft Floor-to-Floor Height', 'Vastu-Friendly Layout'],
+    ceiling: '10 ft Slab (9.5 ft Clear)',
+    balcony: '4 ft Wide Balcony',
+    highlights: [
+      '440 – 501 sq.ft. RERA Carpet Area',
+      '4 ft Wide Private Balcony',
+      '10 ft Slab-to-Slab (9.5 ft Clear Height)',
+      'Vastu-Compliant Sunlit Layout',
+    ],
   },
   {
     id: '2bhk',
@@ -120,37 +128,174 @@ export const CONFIGURATIONS = [
     area: '710 – 750 sq.ft.',
     price: '₹62.99 Lacs*',
     numericPrice: 6299000,
-    highlights: ['Generous Living & Dining', '4 ft Wide Balcony', 'Two Clubhouse Access'],
+    ceiling: '10 ft Slab (9.5 ft Clear)',
+    balcony: '4 ft Wide Balcony',
+    highlights: [
+      '710 – 750 sq.ft. RERA Carpet Area',
+      'Generous Living & Dining Proportions',
+      '2 Grand Clubhouses + Infinity Pool Access',
+      '4 ft Wide Balcony & Cross-Ventilation',
+    ],
     featured: true,
   },
 ];
 
+export const PROJECT_SIZE_SPECS = [
+  { label: 'Towers', value: '3 Towers (IRA, ISA & ORA) · G+33 Storeys' },
+  { label: 'Location Pocket', value: 'Madhuban Township, Yashwant Smart City, Vasai East' },
+  { label: 'Podium & Ground', value: '1 Acre Elevated Podium + 0.5 Acre Ground Plaza' },
+  { label: 'Grand Lobby', value: '26 ft High Stilt Entrance Lobby' },
+  { label: 'Flat Height', value: '10 ft Slab-to-Slab (9.5 ft Clear Height)' },
+  { label: 'Balcony Depth', value: '4 ft Wide Balcony Across Homes' },
+  { label: 'Retail Frontage', value: '18,000 sq.ft. High-Street Retail' },
+  { label: 'Car Parking', value: 'Multi-Level Puzzle & Stack Car Parking' },
+];
+
+export const INTERNAL_SPECS = [
+  {
+    category: 'Flooring & Walls',
+    items: ['Marbo Granite Flooring', 'P.O.P. & paint across entire flat', 'Intercom system'],
+  },
+  {
+    category: 'Kitchen',
+    items: ['Granite kitchen platform', 'Stainless steel (S.S.) sink'],
+  },
+  {
+    category: 'Bathroom & Plumbing',
+    items: ['Designer ceramic flooring', 'Full-height designer wall tiles', 'Concealed plumbing'],
+  },
+  {
+    category: 'Doors, Windows & Electrical',
+    items: [
+      'Laminated flush doors & powder-coated aluminium windows',
+      'Concealed copper wiring & Anchor/Roma modular switches',
+      'TV, Telephone & AC points in living and bedrooms',
+    ],
+  },
+];
+
+export const RENDERS = [
+  {
+    title: 'Trinity Elevation — IRA, ISA & ORA',
+    category: 'exterior',
+    image: './assets/renders/render-elevation-day.jpg',
+  },
+  {
+    title: 'Grand Approach & Tower Facade',
+    category: 'exterior',
+    image: './assets/renders/render-elevation-front.jpg',
+  },
+  {
+    title: 'Illuminated Night View',
+    category: 'exterior',
+    image: './assets/renders/render-elevation-night.jpg',
+  },
+  {
+    title: '1 Acre Elevated Podium & Jogging Track',
+    category: 'podium',
+    image: './assets/renders/render-aerial-podium.jpg',
+  },
+  {
+    title: 'Infinity Pool & Sun Lounger Deck',
+    category: 'podium',
+    image: './assets/renders/render-infinity-pool.jpg',
+  },
+  {
+    title: 'Landscaped Podium Lawn & Amphitheatre',
+    category: 'podium',
+    image: './assets/renders/render-podium-lawn.jpg',
+  },
+  {
+    title: '18,000 sq.ft. High-Street Retail Boulevard',
+    category: 'clubhouse',
+    image: './assets/renders/render-highstreet-retail.jpg',
+  },
+  {
+    title: '26 ft Grand Entrance & Drop-off Plaza',
+    category: 'clubhouse',
+    image: './assets/renders/render-grand-lobby.jpg',
+  },
+  {
+    title: 'State-of-the-Art Gymnasium',
+    category: 'clubhouse',
+    image: './assets/renders/render-gym.jpg',
+  },
+  {
+    title: 'Indoor Games & Gaming Lounge',
+    category: 'clubhouse',
+    image: './assets/renders/render-indoor-games.jpg',
+  },
+];
+
 export const AMENITIES = [
+  { title: 'Infinity Pool & Deck', image: './assets/renders/render-infinity-pool.jpg' },
+  { title: 'State-of-the-Art Gym', image: './assets/renders/render-gym.jpg' },
+  { title: 'Indoor Games Lounge', image: './assets/renders/render-indoor-games.jpg' },
   { title: 'Wellness Lawn', image: './assets/amenities/amenity-wellness-lawn.webp' },
-  { title: 'Senior Citizen Area', image: './assets/amenities/amenity-senior-citizen.webp' },
+  { title: 'Senior Citizen Corner', image: './assets/amenities/amenity-senior-citizen.webp' },
   { title: "Kid's Play Area", image: './assets/amenities/amenity-kids-play-area.webp' },
   { title: 'Elevated Jogging Track', image: './assets/amenities/amenity-elevated-jogging-track.webp' },
   { title: 'Yoga & Meditation Deck', image: './assets/amenities/amenity-yoga-meditation.webp' },
   { title: 'Paved Pathways', image: './assets/amenities/amenity-paved-pathways.webp' },
-  { title: 'Podium Lobbies', image: './assets/amenities/amenity-podium-lobbies.webp' },
+  { title: 'Interactive Podium Lobbies', image: './assets/amenities/amenity-podium-lobbies.webp' },
   { title: 'Mini Theatre', image: './assets/amenities/amenity-mini-theatre.webp' },
   { title: 'Banquet Hall', image: './assets/amenities/amenity-banquet-hall.webp' },
-  { title: 'Cricket Turf', image: './assets/amenities/amenity-cricket-turf.webp' },
+  { title: 'Net Cricket Turf (4×25m)', image: './assets/amenities/amenity-cricket-turf.webp' },
+];
+
+export const FULL_AMENITIES_GROUPS = [
+  {
+    title: 'Landscape & Wellness',
+    items: [
+      'Ganesh Temple',
+      'Leisure Lawn',
+      'Activity Lawn',
+      'Spillover Lawn',
+      'Events Lawn',
+      'Wellness Lawn',
+      'Yoga / Meditation Deck',
+      'Reflexology Path',
+      'Rolling Mounds & Amphi Seating',
+      'Experiential Walk & Floral Park',
+      'Sculpture Pocket',
+      'Senior Citizen Corner',
+    ],
+  },
+  {
+    title: 'Social & Community',
+    items: [
+      '26 ft Entry / Exit Lobbies',
+      'Interactive Podium Lobbies',
+      'Paved & Urban Landscaped Plaza',
+      'Banquet Hall & Events Deck',
+      'Open Café & BBQ Plaza',
+      'Mini Theatre',
+      'Library & Outdoor Reading Deck',
+      'Chit-Chat Deck & Cove Seating',
+      'Parents’ Seating (Overlooking Kids’ Area)',
+      'Guest Rooms & Elevated Party Deck',
+    ],
+  },
+  {
+    title: 'Sports & Recreation',
+    items: [
+      'Infinity Pool with Jacuzzi',
+      'Kids Pool & Pool Deck with Shower',
+      'State-of-the-Art Gymnasium',
+      'Elevated Jogging Track',
+      'Net Cricket (4 × 25 m)',
+      'Multi-Purpose Court (½ Basketball)',
+      'Indoor Games Area & Board Game Deck',
+      'Kids’ Play Area',
+      'Swing Plaza & Cocoon Swing Plaza',
+    ],
+  },
 ];
 
 export const TESTIMONIALS = [
-  {
-    id: 'ywjG1_EMfbo',
-    title: 'Techton Akhand Homeowner Story 1',
-  },
-  {
-    id: '308_YpzZwD8',
-    title: 'Techton Akhand Homeowner Story 2',
-  },
-  {
-    id: 'CF9TP7Io4rk',
-    title: 'Techton Akhand Homeowner Story 3',
-  },
+  { id: 'ywjG1_EMfbo', title: 'Techton Akhand Homeowner Story 1' },
+  { id: '308_YpzZwD8', title: 'Techton Akhand Homeowner Story 2' },
+  { id: 'CF9TP7Io4rk', title: 'Techton Akhand Homeowner Story 3' },
 ];
 
 export const LOCATION_CATEGORIES = [
@@ -158,11 +303,11 @@ export const LOCATION_CATEGORIES = [
     id: 'connectivity',
     label: 'Connectivity',
     items: [
-      { name: 'Vasai Station', distance: '4 Km' },
+      { name: 'Vasai Road Railway Station', distance: '4 Km' },
       { name: 'Golden Chariot Hotel', distance: '4 Km' },
       { name: 'Great Escape Water Park', distance: '5.1 Km' },
       { name: 'Vasai Fort', distance: '11.8 Km' },
-      { name: 'Western Expressway', distance: '37 Km' },
+      { name: 'Western Express Highway', distance: '37 Km' },
       { name: 'International & Domestic Airport', distance: '45 Km' },
       { name: 'BKC', distance: '54 Km' },
     ],
@@ -171,20 +316,26 @@ export const LOCATION_CATEGORIES = [
     id: 'schools',
     label: 'Schools & Colleges',
     items: [
-      { name: 'Thakur ICSE School', distance: '0.5 Km' },
+      { name: 'Proposed Thakur ICSE School', distance: '0.5 Km' },
+      { name: 'Holy Family Convent School & College', distance: '1.8 Km' },
       { name: 'Convent English High School', distance: '2 Km' },
+      { name: 'Vidya Vikasini English High School', distance: '2.9 Km' },
       { name: 'EuroKids Preschool', distance: '2.9 Km' },
       { name: 'John Bosco High School', distance: '3.7 Km' },
-      { name: 'Ayurved Medical College', distance: '3.7 Km' },
+      { name: 'Nallasopara Ayurved Medical College', distance: '3.7 Km' },
       { name: 'Vartak College', distance: '3.9 Km' },
       { name: 'St. Peter English School & College', distance: '4.6 Km' },
     ],
   },
   {
     id: 'malls',
-    label: 'Malls & Retail',
+    label: 'Malls & Banks',
     items: [
-      { name: 'Dreams Mall', distance: '1.8 Km' },
+      { name: 'Kotak Mahindra Bank', distance: '1.4 Km' },
+      { name: 'Carnival Cinemas, Dreams Mall', distance: '1.8 Km' },
+      { name: 'Punjab National Bank', distance: '1.9 Km' },
+      { name: 'Axis Bank', distance: '2.1 Km' },
+      { name: 'ICICI Bank', distance: '2.2 Km' },
       { name: 'DMart', distance: '3.5 Km' },
       { name: 'The Capital Mall', distance: '4.6 Km' },
       { name: 'Dattani Square Mall', distance: '7 Km' },
@@ -199,6 +350,8 @@ export const LOCATION_CATEGORIES = [
       { name: 'Shreyas Hospital', distance: '4 Km' },
       { name: 'Golden Park Hospital', distance: '4 Km' },
       { name: 'Ozone Hospital', distance: '4 Km' },
+      { name: 'Platinum Hospital', distance: '4.5 Km' },
+      { name: 'Cardinal Gracias Memorial Hospital', distance: '8 Km' },
     ],
   },
   {
@@ -219,40 +372,40 @@ export const LOCATION_CATEGORIES = [
 
 export const FAQS = [
   {
-    q: 'What is the price of 1 BHK and 2 BHK flats in Techton Akhand, Vasai East?',
-    a: '1 BHK residences (440–501 sq.ft. carpet area) start from ₹39.99 Lacs* and 2 BHK residences (710–750 sq.ft. carpet area) start from ₹62.99 Lacs*. Request the official cost sheet or call +91 81800 29929 for floor-wise pricing and launch offers.',
+    q: 'What are the apartment sizes and configurations at Techton Akhand, Vasai East?',
+    a: 'Techton Akhand (Codename The Elite) offers Vastu-compliant 1 BHK homes (440–501 sq.ft. RERA carpet area) starting from ₹39.99 Lacs* and spacious 2 BHK homes (710–750 sq.ft. RERA carpet area) starting from ₹62.99 Lacs*, each with a 4 ft wide balcony and 10 ft slab-to-slab height (9.5 ft clear).',
+  },
+  {
+    q: 'How many towers and floors are in Techton Akhand?',
+    a: 'The development features 3 sky-rise towers — IRA, ISA, and ORA — rising G+33 storeys high with a 26 ft grand entrance lobby, multi-level puzzle and stack car parking, and 18,000 sq.ft. of high-street retail.',
   },
   {
     q: 'What are the MahaRERA registration numbers of Techton Akhand?',
-    a: 'Techton Akhand is MahaRERA registered across its phases: Akhand Phase 2 (P99000079420), Akhand IRA (P99000053393), Akhand ISA (P99000054814), and Akhand ORA (P99000054800).',
+    a: 'Techton Akhand is MahaRERA registered under P99000079420 (Akhand Phase 2), P99000053393 (Akhand IRA), P99000054814 (Akhand ISA), and P99000054800 (Akhand ORA).',
+  },
+  {
+    q: 'What amenities are included in the 1 Acre Podium & Clubhouses?',
+    a: 'Techton Akhand offers 33+ lifestyle amenities across a 1-Acre elevated podium and 0.5-acre ground plaza, including two grand clubhouses, infinity pool with jacuzzi, kids pool, gym, indoor games lounge, mini theatre, library, open café, BBQ plaza, banquet hall, net cricket, half basketball court, elevated jogging track, and an on-premise Ganesha Temple.',
   },
   {
     q: 'What is the exact location of Techton Akhand?',
-    a: 'Techton Akhand is located at R.NO. 275 & 277, Yashwant Smart City, Vasai East, VVCMC, Maharashtra 401208 — just 0.5 km from Thakur ICSE School and 4 km from Vasai Road Railway Station.',
+    a: 'Techton Akhand is located at R.NO. 275 & 277, Madhuban Township, Yashwant Smart City, Vasai East, VVCMC, Dist. Palghar, Maharashtra 401208 — 0.5 km from Proposed Thakur ICSE School and 4 km from Vasai Road Railway Station.',
   },
   {
     q: 'How is the connectivity from Vasai East to Mumbai?',
-    a: 'Vasai East enjoys strong rail and road connectivity via Vasai Road Railway Station (4 km) and the Western Express Highway, with upcoming upgrades like the Dahisar–Mira Bhayandar Metro extension, Bhayandar–Naigaon Sea Link, and Mumbai Coastal Road.',
-  },
-  {
-    q: 'What makes Techton Akhand stand out in Vasai East?',
-    a: 'Techton Akhand features G+33 sky-rise towers, a 1-Acre vehicle-free open podium, airy 10 ft floor-to-floor heights, 4 ft wide balconies, two luxurious clubhouses, a Ganesha Temple inside the premises, 18,000 sq.ft. of high-street retail, and 30+ amenities.',
+    a: 'Vasai East connects via Vasai Road Railway Station (4 km) and the Western Express Highway, with upcoming corridors including the Dahisar–Mira Bhayandar Metro extension, Bhayandar–Naigaon Sea Link, Virar–Alibaug Multimodal Corridor, and Mumbai Coastal Road.',
   },
   {
     q: 'Are home loans available from leading banks?',
     a: 'Yes, home loan financing options are available through major nationalized and private sector banks including SBI, HDFC, ICICI Bank, Axis Bank, and LIC HFL, subject to applicant eligibility.',
   },
   {
-    q: 'What are the nearby schools, malls, and hospitals?',
-    a: 'Thakur ICSE School is just 0.5 km away, Dreams Mall is 1.8 km, Indradhanush Hospital is 2.5 km, DMart is 3.5 km, and The Capital Mall & Vartak College are within 4.6 km.',
+    q: 'What are the internal flat specifications?',
+    a: 'Apartments come with Marbo Granite flooring, P.O.P. and paint across the flat, granite kitchen platform with stainless steel sink, full-height designer bathroom tiles with concealed plumbing, concealed copper wiring with modular switches, laminated flush doors, powder-coated aluminium windows, and intercom system.',
   },
   {
-    q: 'Who is the developer of Techton Akhand?',
-    a: 'Techton Akhand is crafted by Techton Lifespaces (earlier United Engineers), bringing over 50 years of Mumbai & MMR structural engineering trust since 1974.',
-  },
-  {
-    q: 'What future infrastructure developments boost appreciation in Vasai East?',
-    a: 'Over 8 major infrastructure projects — including the Dahisar–Mira Bhayandar Metro extension, Virar–Alibaug Multimodal Corridor, Bhayandar–Naigaon Sea Link, Coastal Road, and Mumbai–Ahmedabad Bullet Train — are transforming Vasai East.',
+    q: 'Who is the developer behind Techton Akhand?',
+    a: 'Techton Akhand is crafted by Techton Lifespaces (earlier United Engineers), carrying 50+ years of Mumbai & MMR structural engineering legacy since 1974.',
   },
   {
     q: 'How can I book a guided site visit or get the floor plans?',

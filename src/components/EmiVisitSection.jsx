@@ -35,10 +35,10 @@ export default function EmiVisitSection({ unlockedLead, onLeadUnlocked, onResetL
   }, [propertyPrice, downPaymentPct, rate, tenureYears]);
 
   return (
-    <section id="visit" className="mx-auto max-w-7xl px-6 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32">
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+    <section id="visit" className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-16 lg:px-12 lg:py-24">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
         {/* Left: EMI Calculator */}
-        <div className="lg:col-span-6 rounded-2xl border border-[#E7E1D6] bg-white p-8 sm:p-10">
+        <div className="lg:col-span-6 rounded-2xl border border-[#E7E1D6] bg-white p-5 sm:p-8">
           <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#8C6A32]">
             <Calculator className="h-4 w-4 text-[#B08D57]" />
             Home Loan Estimator
@@ -177,7 +177,7 @@ export default function EmiVisitSection({ unlockedLead, onLeadUnlocked, onResetL
         </div>
 
         {/* Right: Schedule a Site Visit */}
-        <div className="lg:col-span-6 rounded-2xl border border-[#B08D57]/40 bg-[#1C1B19] p-8 sm:p-10 text-white">
+        <div className="lg:col-span-6 rounded-2xl border border-[#B08D57]/40 bg-[#1C1B19] p-5 sm:p-8 text-white">
           <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#E5C896]">
             <CalendarCheck className="h-4 w-4 text-[#B08D57]" />
             Private Tour · Vasai East

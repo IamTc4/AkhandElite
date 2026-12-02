@@ -13,11 +13,11 @@ import { buildWhatsAppUrl, pushGtmEvent } from '../utils/leadHandler';
 import LeadForm from './LeadForm';
 
 const HERO_STATS = [
-  { label: '1 BHK Residences', value: '₹39.99 Lacs*' },
-  { label: '2 BHK Residences', value: '₹62.99 Lacs*' },
-  { label: 'Open Podium', value: '1 Acre' },
-  { label: 'Ceiling Height', value: '10 ft Clear' },
-  { label: 'Sky-Rise Towers', value: 'G+33 Floors' },
+  { label: 'Towers & Storeys', value: '3 Towers · G+33' },
+  { label: '1 BHK Carpet', value: '440–501 sq.ft.' },
+  { label: '2 BHK Carpet', value: '710–750 sq.ft.' },
+  { label: 'Open Podium', value: '1.5 Acres Total' },
+  { label: 'Grand Lobby', value: '26 ft · 10 ft Slab' },
 ];
 
 export default function HeroSection({ onOpenModal, unlockedLead, onLeadUnlocked, onResetLead }) {
@@ -100,9 +100,9 @@ export default function HeroSection({ onOpenModal, unlockedLead, onLeadUnlocked,
                 </h1>
 
                 <p className="max-w-xl text-xs sm:text-sm text-white/85 leading-relaxed lg:text-base xl:text-[17px]">
-                  Thoughtfully planned <strong className="font-semibold text-white">1 BHK (₹39.99 Lacs*)</strong> &amp;{' '}
-                  <strong className="font-semibold text-white">2 BHK (₹62.99 Lacs*)</strong> residences in G+33 towers with a
-                  1-Acre Open Podium, 10 ft floor-to-floor height &amp; 30+ lifestyle amenities.
+                  Thoughtfully planned Vastu-compliant <strong className="font-semibold text-white">1 BHK (440–501 sq.ft.)</strong> &amp;{' '}
+                  <strong className="font-semibold text-white">2 BHK (710–750 sq.ft.)</strong> residences in G+33 towers (IRA, ISA &amp; ORA) with a
+                  1-Acre Open Podium, 26 ft Grand Lobby &amp; 33+ amenities.
                 </p>
 
                 {/* Primary Hero CTAs */}
@@ -147,16 +147,16 @@ export default function HeroSection({ onOpenModal, unlockedLead, onLeadUnlocked,
                 <div className="rounded-2xl border border-[#E7E1D6] bg-[#FAF8F4] p-5 xl:p-6 text-[#1C1B19] shadow-2xl">
                   <div className="mb-3.5 border-b border-[#E7E1D6] pb-3">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C6A32]">
-                      Priority Enquiry &amp; Cost Sheet
+                      Priority Enquiry &amp; Floor Plans
                     </p>
                     <h2 className="mt-1 font-serif text-xl xl:text-2xl font-bold leading-tight text-[#1C1B19]">
-                      Unlock Floor Plans &amp; Address
+                      Unlock Unit Sizes &amp; Brochure
                     </h2>
                   </div>
 
                   <LeadForm
                     source="hero_above_fold"
-                    submitLabel="Unlock Cost Sheet & Address"
+                    submitLabel="Get Brochure & Floor Plans"
                     unlockedLead={unlockedLead}
                     onLeadUnlocked={onLeadUnlocked}
                     onResetLead={onResetLead}
@@ -202,20 +202,20 @@ export default function HeroSection({ onOpenModal, unlockedLead, onLeadUnlocked,
       </div>
 
       {/* Mobile / Tablet Lead Card below banner so the 3:4 / 1920x850 image is never stretched */}
-      <div className="lg:hidden border-t border-white/10 bg-[#1C1B19] px-4 py-6 sm:px-8">
-        <div className="mx-auto max-w-xl rounded-2xl border border-[#E7E1D6] bg-[#FAF8F4] p-5 text-[#1C1B19] shadow-xl">
-          <div className="mb-3.5 border-b border-[#E7E1D6] pb-3">
+      <div className="lg:hidden border-t border-white/10 bg-[#1C1B19] px-4 py-4 sm:px-8 sm:py-5">
+        <div className="mx-auto max-w-xl rounded-2xl border border-[#E7E1D6] bg-[#FAF8F4] p-4 sm:p-5 text-[#1C1B19] shadow-xl">
+          <div className="mb-3 border-b border-[#E7E1D6] pb-2.5">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8C6A32]">
-              Priority Enquiry &amp; Cost Sheet
+              Priority Enquiry &amp; Floor Plans
             </p>
             <h2 className="mt-1 font-serif text-xl font-bold leading-tight text-[#1C1B19]">
-              Unlock Floor Plans &amp; Address
+              Unlock Unit Sizes &amp; Brochure
             </h2>
           </div>
 
           <LeadForm
             source="hero_above_fold"
-            submitLabel="Unlock Cost Sheet & Address"
+            submitLabel="Get Brochure & Floor Plans"
             unlockedLead={unlockedLead}
             onLeadUnlocked={onLeadUnlocked}
             onResetLead={onResetLead}
@@ -227,11 +227,11 @@ export default function HeroSection({ onOpenModal, unlockedLead, onLeadUnlocked,
       <div className="relative z-10 border-t border-white/15 bg-black/70 backdrop-blur-md">
         <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-white/10 sm:grid-cols-5">
           {HERO_STATS.map((stat) => (
-            <div key={stat.label} className="px-5 py-4 text-center">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/70">
+            <div key={stat.label} className="px-3 py-3 sm:px-5 sm:py-4 text-center">
+              <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/70">
                 {stat.label}
               </div>
-              <div className="mt-1 font-sans text-lg font-bold tracking-tight text-[#E5C896] tabular-nums sm:text-xl">
+              <div className="mt-0.5 font-sans text-base font-bold tracking-tight text-[#E5C896] tabular-nums sm:text-lg">
                 {stat.value}
               </div>
             </div>

@@ -16,7 +16,7 @@ export function normalizeIndianMobile(value) {
 export function buildWhatsAppUrl(customMessage) {
   const text =
     customMessage ||
-    'Hi, I am interested in Techton Akhand, Vasai East. Please share floor plans, cost sheet, and availability.';
+    'Hi, I am interested in Techton Akhand, Vasai East. Please share floor plans, unit sizes, and availability.';
   return `https://wa.me/${PROJECT.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
 
@@ -32,7 +32,7 @@ export function buildMailtoUrl(lead) {
     `Interested in: ${lead?.configuration || 'Techton Akhand'}`,
     lead?.visitDate ? `Preferred Visit: ${lead.visitDate} (${lead.visitTime || 'Flexible'})` : null,
     '',
-    'Please share the cost sheet, floor plans, and availability.',
+    'Please share the brochure, floor plans, and availability.',
   ]
     .filter((line) => line !== null)
     .join('\n');

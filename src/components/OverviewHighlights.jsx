@@ -21,8 +21,8 @@ export default function OverviewHighlights({ onOpenModal }) {
   return (
     <>
       {/* OVERVIEW */}
-      <section id="overview" className="mx-auto max-w-7xl px-6 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+      <section id="overview" className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-16 lg:px-12 lg:py-24">
+        <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">
             <div className="overflow-hidden rounded-2xl border border-[#E7E1D6] bg-white p-2">
               <img
@@ -31,39 +31,37 @@ export default function OverviewHighlights({ onOpenModal }) {
                 width={700}
                 height={800}
                 loading="lazy"
-                className="aspect-[4/4.5] w-full rounded-xl object-cover"
+                className="aspect-[4/4.2] sm:aspect-[4/4.5] w-full rounded-xl object-cover"
               />
             </div>
           </div>
 
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-4 sm:space-y-6">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8C6A32]">
-              The Residence · Vasai East
+              Madhuban Township · Yashwant Smart City, Vasai East
             </p>
-            <h2 className="font-serif text-3xl font-bold leading-[1.12] text-[#1C1B19] sm:text-4xl lg:text-[2.75rem]">
+            <h2 className="font-serif text-2xl font-bold leading-[1.12] text-[#1C1B19] sm:text-4xl lg:text-[2.75rem]">
               Live the Akhand Life
             </h2>
-            <p className="text-base text-[#4A4640] leading-relaxed sm:text-[17px]">
-              Techton Akhand brings thoughtfully designed homes to the heart of Vasai East, where
-              light-filled spaces and everyday comforts come together.
+            <p className="text-sm sm:text-base text-[#4A4640] leading-relaxed lg:text-[17px]">
+              Techton Akhand (Codename The Elite) brings three G+33 sky-rise towers — <strong>IRA, ISA &amp; ORA</strong> — to Madhuban Township, Vasai East, pairing a 26 ft grand stilt lobby with light-filled Vastu-compliant residences.
             </p>
-            <p className="text-base text-[#4A4640] leading-relaxed">
-              More than just a residence, Akhand is a place for families and communities to grow,
-              connect, and truly feel at home.
+            <p className="text-sm sm:text-base text-[#4A4640] leading-relaxed">
+              Designed around a 1-Acre elevated landscaped podium, 0.5-acre ground plaza, 2 grand clubhouses with an infinity pool, and 18,000 sq.ft. of high-street retail.
             </p>
 
-            <div className="grid grid-cols-3 gap-4 border-y border-[#E7E1D6] py-5">
+            <div className="grid grid-cols-3 gap-3 sm:gap-4 border-y border-[#E7E1D6] py-4 sm:py-5">
               <div>
-                <div className="font-serif text-2xl font-extrabold tracking-tight text-[#1C1B19] tabular-nums sm:text-3xl">G+33</div>
-                <div className="mt-0.5 text-xs font-medium text-[#5A554E]">Sky-Rise Towers</div>
+                <div className="font-serif text-xl font-extrabold tracking-tight text-[#1C1B19] tabular-nums sm:text-3xl">G+33</div>
+                <div className="mt-0.5 text-[11px] sm:text-xs font-medium text-[#5A554E]">3 Sky-Rise Towers</div>
               </div>
               <div>
-                <div className="font-serif text-2xl font-extrabold tracking-tight text-[#1C1B19] tabular-nums sm:text-3xl">1 Acre</div>
-                <div className="mt-0.5 text-xs font-medium text-[#5A554E]">Open Podium Space</div>
+                <div className="font-serif text-xl font-extrabold tracking-tight text-[#1C1B19] tabular-nums sm:text-3xl">1.5 Acre</div>
+                <div className="mt-0.5 text-[11px] sm:text-xs font-medium text-[#5A554E]">Podium &amp; Plaza</div>
               </div>
               <div>
-                <div className="font-serif text-2xl font-extrabold tracking-tight text-[#1C1B19] tabular-nums sm:text-3xl">30+</div>
-                <div className="mt-0.5 text-xs font-medium text-[#5A554E]">Lifestyle Amenities</div>
+                <div className="font-serif text-xl font-extrabold tracking-tight text-[#1C1B19] tabular-nums sm:text-3xl">33+</div>
+                <div className="mt-0.5 text-[11px] sm:text-xs font-medium text-[#5A554E]">Lifestyle Amenities</div>
               </div>
             </div>
 
@@ -92,28 +90,28 @@ export default function OverviewHighlights({ onOpenModal }) {
       </section>
 
       {/* PROJECT HIGHLIGHTS */}
-      <section className="relative overflow-hidden border-y border-[#E7E1D6] bg-gradient-to-b from-white via-[#FAF8F4]/70 to-white py-20 sm:py-28 lg:py-32">
+      <section className="relative overflow-hidden border-y border-[#E7E1D6] bg-gradient-to-b from-white via-[#FAF8F4]/70 to-white py-10 sm:py-16 lg:py-24">
         {/* Subtle warm ambient radial accent */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 left-1/2 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-[#B08D57]/8 blur-3xl"
         />
 
-        <div className="relative mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="mx-auto max-w-2xl text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#B08D57]/35 bg-[#FAF8F4] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#8C6A32]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#B08D57]" />
               Crafted Proportions
             </span>
-            <h2 className="mt-4 font-serif text-3xl font-extrabold leading-[1.12] text-[#1C1B19] sm:text-4xl lg:text-[2.75rem]">
+            <h2 className="mt-3 font-serif text-2xl font-extrabold leading-[1.12] text-[#1C1B19] sm:text-4xl lg:text-[2.75rem]">
               Project Highlights
             </h2>
-            <p className="mt-3 text-sm text-[#5A554E] sm:text-base leading-relaxed">
+            <p className="mt-2.5 text-sm text-[#5A554E] sm:text-base leading-relaxed">
               Thoughtfully crafted lifestyle features at Akhand, Vasai East
             </p>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 sm:mt-12 grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {HIGHLIGHTS.map((item, idx) => {
               const Icon = ICON_MAP[item.icon] || Building2;
               const isFeatured = Boolean(item.featured);
@@ -224,7 +222,7 @@ export default function OverviewHighlights({ onOpenModal }) {
           </div>
 
           {/* High-Converting Architectural Action Strip */}
-          <div className="mt-12 rounded-2xl border border-[#B08D57]/35 bg-[#1C1B19] p-6 sm:p-8 text-white shadow-xl flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div className="mt-8 sm:mt-12 rounded-2xl border border-[#B08D57]/35 bg-[#1C1B19] p-5 sm:p-8 text-white shadow-xl flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 sm:gap-6">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E5C896]">
                 Complete Master Layout &amp; Specifications

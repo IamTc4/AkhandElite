@@ -7,13 +7,13 @@ export default function TestimonialsSection({ onOpenModal }) {
   const [playingId, setPlayingId] = useState(null);
 
   return (
-    <section id="reviews" className="border-y border-[#E7E1D6] bg-white py-20 sm:py-28 lg:py-32">
-      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+    <section id="reviews" className="border-y border-[#E7E1D6] bg-white py-10 sm:py-16 lg:py-24">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8C6A32]">
             Community Stories
           </p>
-          <h2 className="mt-2 font-serif text-3xl font-bold leading-[1.12] text-[#1C1B19] sm:text-4xl">
+          <h2 className="mt-2 font-serif text-2xl font-bold leading-[1.12] text-[#1C1B19] sm:text-4xl">
             Happy Homeowners
           </h2>
           <p className="mt-2 text-sm text-[#5A554E] sm:text-base">
@@ -21,7 +21,7 @@ export default function TestimonialsSection({ onOpenModal }) {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-7 sm:mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
           {TESTIMONIALS.map((vid) => {
             const isPlaying = playingId === vid.id;
             return (

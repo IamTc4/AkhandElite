@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import OverviewHighlights from './components/OverviewHighlights';
 import ConfigurationsSection from './components/ConfigurationsSection';
+import RendersGallerySection from './components/RendersGallerySection';
 import AmenitiesSection from './components/AmenitiesSection';
 import EmiVisitSection from './components/EmiVisitSection';
 import TestimonialsSection from './components/TestimonialsSection';
@@ -72,7 +73,7 @@ export default function App() {
         hasTriggeredOnce.current = true;
         setModalState({
           source: 'auto_popup',
-          title: 'Get Exclusive Cost Sheet & Floor Plans',
+          title: 'Get Floor Plans & Project Brochure',
         });
       }, waitMs);
     };
@@ -138,6 +139,7 @@ export default function App() {
         />
         <OverviewHighlights onOpenModal={openModal} />
         <ConfigurationsSection onOpenModal={openModal} />
+        <RendersGallerySection onOpenModal={openModal} />
         <AmenitiesSection onOpenModal={openModal} />
         <EmiVisitSection
           unlockedLead={unlockedLead}

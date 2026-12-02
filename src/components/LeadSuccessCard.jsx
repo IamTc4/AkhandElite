@@ -13,7 +13,7 @@ export default function LeadSuccessCard({ lead, onReset, compact = false }) {
     lead?.configuration ? `Looking for: ${lead.configuration}.` : '',
     lead?.visitDate ? `Preferred Site Visit: ${lead.visitDate} (${lead.visitTime || 'Flexible'}).` : '',
     lead?.mobile ? `Mobile: ${lead.mobile}.` : '',
-    'Please share the cost sheet, floor plans & sales gallery details.',
+    'Please share the brochure, floor plans & sales gallery details.',
   ]
     .filter(Boolean)
     .join(' ');

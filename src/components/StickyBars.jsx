@@ -99,7 +99,7 @@ export function EnquiryModal({ modalState, onClose, unlockedLead, onLeadUnlocked
 
         <LeadForm
           source={modalState.source}
-          defaultConfig={modalState.defaultConfig || '1 BHK (₹39.99 Lacs*)'}
+          defaultConfig={modalState.defaultConfig || '1 BHK (440–501 sq.ft.)'}
           showSiteVisitFields={modalState.source === 'site_visit'}
           submitLabel={modalState.title}
           unlockedLead={unlockedLead}

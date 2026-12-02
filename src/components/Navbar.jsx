@@ -5,9 +5,9 @@ import { buildWhatsAppUrl, pushGtmEvent } from '../utils/leadHandler';
 
 const NAV_LINKS = [
   { label: 'Overview', href: '#overview' },
-  { label: 'Configurations', href: '#config' },
+  { label: 'Sizes', href: '#config' },
+  { label: 'Renders', href: '#renders' },
   { label: 'Amenities', href: '#amenities' },
-  { label: 'EMI & Visit', href: '#visit' },
   { label: 'Location', href: '#location' },
   { label: 'FAQ', href: '#faq' },
 ];

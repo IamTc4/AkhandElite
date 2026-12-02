@@ -10,9 +10,9 @@ import {
 
 export default function LeadForm({
   source = 'hero_form',
-  defaultConfig = '1 BHK (₹39.99 Lacs*)',
+  defaultConfig = '1 BHK (440–501 sq.ft.)',
   showSiteVisitFields = false,
-  submitLabel = 'Get Cost Sheet & Brochure',
+  submitLabel = 'Get Floor Plans & Brochure',
   compact = false,
   dark = false,
   unlockedLead = null,
@@ -142,14 +142,14 @@ export default function LeadForm({
           className={inputCls}
           aria-label="Preferred Configuration"
         >
-          <option value="1 BHK (₹39.99 Lacs*)" className="text-[#1C1B19]">
-            1 BHK (440–501 sq.ft. · ₹39.99 Lacs*)
+          <option value="1 BHK (440–501 sq.ft.)" className="text-[#1C1B19]">
+            1 BHK Residence (440–501 sq.ft. Carpet)
           </option>
-          <option value="2 BHK (₹62.99 Lacs*)" className="text-[#1C1B19]">
-            2 BHK (710–750 sq.ft. · ₹62.99 Lacs*)
+          <option value="2 BHK (710–750 sq.ft.)" className="text-[#1C1B19]">
+            2 BHK Residence (710–750 sq.ft. Carpet)
           </option>
           <option value="1 & 2 BHK Both" className="text-[#1C1B19]">
-            Compare Both 1 &amp; 2 BHK
+            Compare Both 1 &amp; 2 BHK Sizes
           </option>
         </select>
       </div>

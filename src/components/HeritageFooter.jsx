@@ -25,7 +25,7 @@ export default function HeritageFooter() {
   return (
     <>
       {/* HERITAGE BANNER (Since 1974) */}
-      <section className="relative overflow-hidden bg-[#1C1B19] py-20 sm:py-28 text-white">
+      <section className="relative overflow-hidden bg-[#1C1B19] py-12 sm:py-20 text-white">
         <img
           src="./assets/heritage/heritage-bg.jpg"
           alt="Techton Lifespaces Legacy Since 1974"
@@ -53,7 +53,7 @@ export default function HeritageFooter() {
       </section>
 
       {/* FOOTER */}
-      <footer className="border-t border-[#E7E1D6] bg-[#FAF8F4] pt-16 pb-24 md:pb-12 text-[#1C1B19]">
+      <footer className="border-t border-[#E7E1D6] bg-[#FAF8F4] pt-12 pb-20 md:pb-10 text-[#1C1B19]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
           <img
             src="./assets/logos/v_logo.png"
