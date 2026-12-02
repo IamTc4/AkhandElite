@@ -292,12 +292,6 @@ export const FULL_AMENITIES_GROUPS = [
   },
 ];
 
-export const TESTIMONIALS = [
-  { id: 'ywjG1_EMfbo', title: 'Techton Akhand Homeowner Story 1' },
-  { id: '308_YpzZwD8', title: 'Techton Akhand Homeowner Story 2' },
-  { id: 'CF9TP7Io4rk', title: 'Techton Akhand Homeowner Story 3' },
-];
-
 export const LOCATION_CATEGORIES = [
   {
     id: 'connectivity',

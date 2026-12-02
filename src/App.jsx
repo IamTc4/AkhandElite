@@ -6,7 +6,6 @@ import ConfigurationsSection from './components/ConfigurationsSection';
 import RendersGallerySection from './components/RendersGallerySection';
 import AmenitiesSection from './components/AmenitiesSection';
 import EmiVisitSection from './components/EmiVisitSection';
-import TestimonialsSection from './components/TestimonialsSection';
 import LocationFaqSection from './components/LocationFaqSection';
 import HeritageFooter from './components/HeritageFooter';
 import { EnquiryModal, StickyBars } from './components/StickyBars';
@@ -146,7 +145,6 @@ export default function App() {
           onLeadUnlocked={handleLeadUnlocked}
           onResetLead={handleResetLead}
         />
-        <TestimonialsSection onOpenModal={openModal} />
         <LocationFaqSection onOpenModal={openModal} />
       </main>
 
