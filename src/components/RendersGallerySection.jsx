@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Expand, X, ChevronLeft, ChevronRight, FileDown } from 'lucide-react';
-import { RENDERS } from '../data/projectData';
+import { Expand, X, ChevronLeft, ChevronRight, FileDown, PlayCircle, CalendarCheck, CheckCircle2 } from 'lucide-react';
+import { RENDERS, SITE_WALKTHROUGH } from '../data/projectData';
+import { pushGtmEvent } from '../utils/leadHandler';
 
 const RENDER_TABS = [
   { id: 'all', label: 'All Renders' },
@@ -32,10 +33,10 @@ export default function RendersGallerySection({ onOpenModal }) {
             Architectural Visuals · IRA, ISA &amp; ORA
           </p>
           <h2 className="mt-1.5 font-serif text-2xl font-bold leading-[1.12] text-[#1C1B19] sm:text-4xl">
-            Elevation &amp; Lifestyle Renders
+            Site Walkthrough &amp; Lifestyle Renders
           </h2>
           <p className="mt-2 text-sm text-[#5A554E] sm:text-base">
-            Preview the G+33 sky-rise facade, 1-acre podium, infinity pool, 26 ft grand lobby &amp; clubhouse interiors.
+            Watch the full on-site walkthrough video and preview the G+33 sky-rise facade, 1-acre podium, infinity pool &amp; clubhouse.
           </p>
         </div>
 
@@ -47,6 +48,62 @@ export default function RendersGallerySection({ onOpenModal }) {
           <FileDown className="h-4 w-4 text-[#B08D57]" />
           Get Brochure
         </button>
+      </div>
+
+      {/* Featured Full Site Walkthrough Video */}
+      <div className="mt-6 sm:mt-8 overflow-hidden rounded-2xl border border-[#2C2A27] bg-[#1C1B19] text-white shadow-xl">
+        <div className="grid grid-cols-1 lg:grid-cols-12">
+          <div className="lg:col-span-8 bg-black">
+            <div className="aspect-video w-full">
+              <video
+                controls
+                playsInline
+                preload="metadata"
+                poster={SITE_WALKTHROUGH.posterUrl}
+                onPlay={() => pushGtmEvent('site_video_play', { source: 'renders_section' })}
+                className="h-full w-full bg-black object-contain"
+              >
+                <source src={SITE_WALKTHROUGH.videoUrl} type="video/mp4" />
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+          </div>
+
+          <div className="lg:col-span-4 flex flex-col justify-between p-5 sm:p-7">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#B08D57]/40 bg-[#B08D57]/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E5C896]">
+                <PlayCircle className="h-3.5 w-3.5" />
+                {SITE_WALKTHROUGH.eyebrow}
+              </span>
+
+              <h3 className="mt-3 font-serif text-xl sm:text-2xl font-bold leading-snug text-white">
+                {SITE_WALKTHROUGH.title}
+              </h3>
+
+              <p className="mt-2.5 text-sm leading-relaxed text-white/75">
+                {SITE_WALKTHROUGH.description}
+              </p>
+
+              <ul className="mt-4 space-y-2 border-t border-white/10 pt-4 text-xs text-white/85">
+                {SITE_WALKTHROUGH.highlights.map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B08D57]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onOpenModal('site_visit', 'Book a Guided Site Visit')}
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#B08D57] px-4 py-3 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-[#997843] cursor-pointer"
+            >
+              <CalendarCheck className="h-4 w-4" />
+              Book Guided Site Visit
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* Category Pills */}

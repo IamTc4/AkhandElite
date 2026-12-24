@@ -174,6 +174,20 @@ export const INTERNAL_SPECS = [
   },
 ];
 
+export const SITE_WALKTHROUGH = {
+  videoUrl: './assets/video/IMG_3369.MP4',
+  posterUrl: './assets/renders/render-aerial-podium.jpg',
+  title: 'Full Site Walkthrough',
+  eyebrow: 'On-Site Video · 1:05 Tour',
+  description:
+    'Experience the real-world site expanse, surrounding Vasai East skyline, and development scale of Techton Akhand across towers IRA, ISA & ORA.',
+  highlights: [
+    '3 Sky-Rise Towers (IRA, ISA & ORA · G+33)',
+    '1 Acre Elevated Podium + 0.5 Acre Plaza',
+    'Vasai East · Near Yashwant Smart City',
+  ],
+};
+
 export const RENDERS = [
   {
     title: 'Trinity Elevation — IRA, ISA & ORA',
