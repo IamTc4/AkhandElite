@@ -51,12 +51,13 @@ export function triggerBrochureDownload() {
 }
 
 /**
- * Send every enquiry to bombaysites@gmail.com using the configured free channel(s):
- *  1. Google Apps Script Web App (VITE_GOOGLE_SCRIPT_URL) — 100% free & unlimited
- *  2. Web3Forms (VITE_WEB3FORMS_KEY) — free 250/month, works on localhost & production
- *  3. Formspree (VITE_FORMSPREE_URL) — free 50/month
- *  4. First-party PHP (/api/send_lead.php) — only when VITE_ENABLE_PHP_MAILER=true (Apache/cPanel)
- *  5. FormSubmit AJAX fallback (active on live domain)
+ * Send every enquiry to bombaysites@gmail.com using the first working channel:
+ *  1. First-party Cloudflare Function (./api/send_lead) backed by Resend — zero DNS blocking
+ *  2. Google Apps Script Web App (VITE_GOOGLE_SCRIPT_URL) — 100% free & unlimited
+ *  3. Web3Forms (VITE_WEB3FORMS_KEY) — free 250/month, works on localhost & production
+ *  4. Formspree (VITE_FORMSPREE_URL) — free 50/month
+ *  5. First-party PHP (/api/send_lead.php) — only when VITE_ENABLE_PHP_MAILER=true (Apache/cPanel)
+ *  6. FormSubmit AJAX fallback (active on live domain)
  */
 export async function submitLead(payload) {
   const googleScriptUrl = (import.meta.env.VITE_GOOGLE_SCRIPT_URL || '').trim();
@@ -81,7 +82,29 @@ export async function submitLead(payload) {
   const subject = `New Enquiry — ${payload.configuration || 'Techton Akhand'} | ${payload.name}`;
   const submittedAt = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
 
-  // --- 1. Google Apps Script (Free, Unlimited, Gmail + Google Sheets) ---
+  // --- 1. First-party Cloudflare Function (/api/send_lead via Resend) ---
+  try {
+    const cfRes = await fetch('./api/send_lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      keepalive: true,
+      body: JSON.stringify({
+        ...payload,
+        project: PROJECT.name,
+      }),
+    });
+    const contentType = cfRes.headers.get('content-type') || '';
+    if (cfRes.ok && contentType.includes('application/json')) {
+      const cfData = await cfRes.json().catch(() => null);
+      if (cfData?.ok) {
+        return { ok: true, emailSent: true, channel: cfData.channel || 'resend' };
+      }
+    }
+  } catch {
+    // Endpoint unavailable (e.g. local Vite dev); fall through to configured fallbacks
+  }
+
+  // --- 2. Google Apps Script (Free, Unlimited, Gmail + Google Sheets) ---
   if (googleScriptUrl) {
     try {
       await fetch(googleScriptUrl, {
@@ -102,7 +125,7 @@ export async function submitLead(payload) {
     }
   }
 
-  // --- 2. Web3Forms (Free 250/mo, instant from localhost & live site) ---
+  // --- 3. Web3Forms (Free 250/mo, instant from localhost & live site) ---
   if (hasRealWeb3Key) {
     try {
       const bodyLines = [
@@ -143,7 +166,7 @@ export async function submitLead(payload) {
     }
   }
 
-  // --- 3. Formspree (Free 50/mo) ---
+  // --- 4. Formspree (Free 50/mo) ---
   if (formspreeUrl) {
     try {
       const fsRes = await fetch(formspreeUrl, {
@@ -171,7 +194,7 @@ export async function submitLead(payload) {
     }
   }
 
-  // --- 4. First-party PHP mailer (opt-in only; skipped on Cloudflare static hosting) ---
+  // --- 5. First-party PHP mailer (opt-in only; skipped on Cloudflare static hosting) ---
   if (enablePhpMailer) {
     try {
       const phpRes = await fetch('./api/send_lead.php', {
@@ -192,7 +215,7 @@ export async function submitLead(payload) {
     }
   }
 
-  // --- 5. FormSubmit AJAX fallback (requires live HTTP domain + 1-time activation) ---
+  // --- 6. FormSubmit AJAX fallback (requires live HTTP domain + 1-time activation) ---
   try {
     const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
       method: 'POST',

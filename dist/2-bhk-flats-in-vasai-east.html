@@ -154,15 +154,27 @@
       if (!/^[6-9]\d{9}$/.test(payload.mobile)) { msg.style.color='#dc2626'; msg.textContent='Enter a valid 10-digit Indian mobile number.'; return; }
       msg.style.color='#8C6A32'; msg.textContent='Sending enquiry...';
       try {
-        var r = await fetch('https://formsubmit.co/ajax/bombaysites@gmail.com', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(Object.assign({ _subject: '2 BHK Enquiry — ' + payload.name, _template: 'table', _captcha: 'false', project: 'Techton Akhand' }, payload))
-        });
-        var data = await r.json().catch(function () { return null; });
-        if (!r.ok || !(data && (data.success === 'true' || data.success === true))) {
-          throw new Error('delivery_failed');
+        var sent = false;
+        try {
+          var cf = await fetch('./api/send_lead', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(Object.assign({ project: 'Techton Akhand' }, payload))
+          });
+          var cfType = cf.headers.get('content-type') || '';
+          var cfData = cfType.indexOf('application/json') !== -1 ? await cf.json().catch(function () { return null; }) : null;
+          sent = Boolean(cf.ok && cfData && cfData.ok);
+        } catch (_) {}
+        if (!sent) {
+          var r = await fetch('https://formsubmit.co/ajax/bombaysites@gmail.com', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(Object.assign({ _subject: '2 BHK Enquiry — ' + payload.name, _template: 'table', _captcha: 'false', project: 'Techton Akhand' }, payload))
+          });
+          var data = await r.json().catch(function () { return null; });
+          sent = Boolean(r.ok && data && (data.success === 'true' || data.success === true));
         }
+        if (!sent) throw new Error('delivery_failed');
         msg.style.color='#1E8E5A'; msg.textContent='Thank you! Our desk will share the 2 BHK floor plans & details shortly.';
         f.reset();
       } catch (_) {
