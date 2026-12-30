@@ -55,14 +55,15 @@ export function triggerBrochureDownload() {
  *  1. Google Apps Script Web App (VITE_GOOGLE_SCRIPT_URL) — 100% free & unlimited
  *  2. Web3Forms (VITE_WEB3FORMS_KEY) — free 250/month, works on localhost & production
  *  3. Formspree (VITE_FORMSPREE_URL) — free 50/month
- *  4. First-party PHP (/api/send_lead.php) — on Apache/cPanel hosting
- *  5. FormSubmit AJAX fallback (requires one-time activation on a live domain)
+ *  4. First-party PHP (/api/send_lead.php) — only when VITE_ENABLE_PHP_MAILER=true (Apache/cPanel)
+ *  5. FormSubmit AJAX fallback (active on live domain)
  */
 export async function submitLead(payload) {
   const googleScriptUrl = (import.meta.env.VITE_GOOGLE_SCRIPT_URL || '').trim();
   const web3Key = (import.meta.env.VITE_WEB3FORMS_KEY || '').trim();
   const hasRealWeb3Key = Boolean(web3Key && web3Key !== 'your_web3forms_access_key_here');
   const formspreeUrl = (import.meta.env.VITE_FORMSPREE_URL || '').trim();
+  const enablePhpMailer = import.meta.env.VITE_ENABLE_PHP_MAILER === 'true';
   const targetEmail = (import.meta.env.VITE_LEAD_EMAIL || PROJECT.leadEmail || 'bombaysites@gmail.com').trim();
 
   pushGtmEvent('form_submit', {
@@ -170,23 +171,25 @@ export async function submitLead(payload) {
     }
   }
 
-  // --- 4. First-party PHP mailer (./api/send_lead.php on Apache/cPanel) ---
-  try {
-    const phpRes = await fetch('./api/send_lead.php', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      keepalive: true,
-      body: JSON.stringify(payload),
-    });
-    const contentType = phpRes.headers.get('content-type') || '';
-    if (phpRes.ok && contentType.includes('application/json')) {
-      const phpData = await phpRes.json().catch(() => null);
-      if (phpData?.ok) {
-        return { ok: true, emailSent: true, channel: 'php' };
+  // --- 4. First-party PHP mailer (opt-in only; skipped on Cloudflare static hosting) ---
+  if (enablePhpMailer) {
+    try {
+      const phpRes = await fetch('./api/send_lead.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        keepalive: true,
+        body: JSON.stringify(payload),
+      });
+      const contentType = phpRes.headers.get('content-type') || '';
+      if (phpRes.ok && contentType.includes('application/json')) {
+        const phpData = await phpRes.json().catch(() => null);
+        if (phpData?.ok) {
+          return { ok: true, emailSent: true, channel: 'php' };
+        }
       }
+    } catch {
+      // Not on a PHP host
     }
-  } catch {
-    // Not on a PHP host
   }
 
   // --- 5. FormSubmit AJAX fallback (requires live HTTP domain + 1-time activation) ---

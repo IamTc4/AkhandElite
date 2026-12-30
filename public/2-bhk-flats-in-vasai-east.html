@@ -154,13 +154,20 @@
       if (!/^[6-9]\d{9}$/.test(payload.mobile)) { msg.style.color='#dc2626'; msg.textContent='Enter a valid 10-digit Indian mobile number.'; return; }
       msg.style.color='#8C6A32'; msg.textContent='Sending enquiry...';
       try {
-        var r = await fetch('./api/send_lead.php', { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(payload) });
-        if (!r.ok) throw new Error('fallback');
+        var r = await fetch('https://formsubmit.co/ajax/bombaysites@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(Object.assign({ _subject: '2 BHK Enquiry — ' + payload.name, _template: 'table', _captcha: 'false', project: 'Techton Akhand' }, payload))
+        });
+        var data = await r.json().catch(function () { return null; });
+        if (!r.ok || !(data && (data.success === 'true' || data.success === true))) {
+          throw new Error('delivery_failed');
+        }
+        msg.style.color='#1E8E5A'; msg.textContent='Thank you! Our desk will share the 2 BHK floor plans & details shortly.';
+        f.reset();
       } catch (_) {
-        await fetch('https://formsubmit.co/ajax/bombaysites@gmail.com', { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(Object.assign({_subject:'2 BHK Enquiry — '+payload.name,_captcha:'false'}, payload)) }).catch(function(){});
+        msg.style.color='#dc2626'; msg.textContent='Could not send enquiry right now. Please WhatsApp or call +91 81800 29929.';
       }
-      msg.style.color='#1E8E5A'; msg.textContent='Thank you! Our desk will share the 2 BHK floor plans & details shortly.';
-      f.reset();
     });
   </script>
 </body>
