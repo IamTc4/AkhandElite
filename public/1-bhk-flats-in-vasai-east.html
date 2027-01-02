@@ -24,6 +24,12 @@
       j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
     })(window, document, 'script', 'dataLayer', 'GTM-K8W8TCDQ');
   </script>
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '4808086492808723');
+    fbq('track', 'PageView');
+    fbq('track', 'ViewContent', { content_name: '1 BHK Flats in Vasai East', content_type: 'product', value: 3999000, currency: 'INR' });
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -175,6 +181,9 @@
           sent = Boolean(r.ok && data && (data.success === 'true' || data.success === true));
         }
         if (!sent) throw new Error('delivery_failed');
+        if (typeof window.fbq === 'function') {
+          window.fbq('track', 'Lead', { content_name: payload.configuration, content_category: 'seo_1bhk_page' });
+        }
         msg.style.color='#1E8E5A'; msg.textContent='Thank you! Our desk will share the 1 BHK floor plans & details shortly.';
         f.reset();
       } catch (_) {

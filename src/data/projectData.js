@@ -14,6 +14,7 @@ export const PROJECT = {
   leadEmail: 'bombaysites@gmail.com',
   brochureUrl: './assets/brochure/akhand_brochure.pdf',
   gtmId: 'GTM-K8W8TCDQ',
+  metaPixelId: '4808086492808723',
   mapEmbedUrl:
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1997.7467416803609!2d72.84720027620486!3d19.39398228084062!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7a8d39460b165%3A0x87f537d051ba6d18!2sAKHAND!5e0!3m2!1sen!2sin!4v1760888592012!5m2!1sen!2sin',
   mapDirectionsUrl:

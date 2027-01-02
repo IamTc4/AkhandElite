@@ -4,6 +4,40 @@ export function pushGtmEvent(event, payload = {}) {
   if (typeof window !== 'undefined') {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event, ...payload });
+
+    if (typeof window.fbq === 'function') {
+      if (event === 'form_submit') {
+        window.fbq('track', 'Lead', {
+          content_name: payload.configuration || PROJECT.name,
+          content_category: payload.lead_source || 'website',
+        });
+      } else if (event === 'site_visit_booked') {
+        window.fbq('track', 'Schedule', {
+          content_name: 'Site Visit',
+          visit_date: payload.visit_date || '',
+          visit_time: payload.visit_time || '',
+        });
+      } else if (event === 'whatsapp_click') {
+        window.fbq('track', 'Contact', {
+          content_name: 'WhatsApp',
+          source: payload.source || 'website',
+        });
+      } else if (event === 'call_click') {
+        window.fbq('track', 'Contact', {
+          content_name: 'Phone Call',
+          source: payload.source || 'website',
+        });
+      } else if (event === 'brochure_download') {
+        window.fbq('track', 'ViewContent', {
+          content_name: 'Brochure PDF',
+          content_type: 'brochure',
+        });
+      } else if (event === 'site_video_play') {
+        window.fbq('trackCustom', 'SiteVideoPlay', {
+          source: payload.source || 'website',
+        });
+      }
+    }
   }
 }
 
